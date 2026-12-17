@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #181818;
+            color: white;
+            margin: 0;
+        }
+
+        header {
+            background-color: #e50914;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #333;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 20px;
+        }
+
+        nav a:hover {
+            color: red;
+        }
+
+        .banner {
+            text-align: center;
+            padding: 40px;
+            background-color: #292929;
+        }
+
+        h2 {
+            color: #ff3838;
+            text-align: center;
+        }
+
+        .movies {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 30px;
+        }
+
+        .movie {
+            background-color: #333;
+            width: 220px;
+            padding: 15px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .movie img {
+            width: 100%;
+            height: 250px;
+        }
+
+        .movie button {
+            background-color: #e50914;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .booking {
+            background-color: #292929;
+            width: 400px;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        .submit {
+            background-color: #e50914;
+            color: white;
+            border: none;
+            padding: 12px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        footer {
+            background-color: #333;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media(max-width: 500px) {
+            .booking {
+                width: 80%;
+            }
+
+            nav a {
+                margin: 8px;
+            }
+        }
+    </style>
+
+</head>
+<body>
+        <header>
+        <h1>🎬 MOVIE TIME</h1>
+        <p>Online Movie Ticket Booking</p>
+    </header>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#movies">Movies</a>
+        <a href="#booking">Booking</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="banner">
+        <h1>Welcome to Movie Time</h1>
+        <p>Book Your Favourite Movie Tickets Online!</p>
+    </div>
+
+    <h2 id="movies">NOW SHOWING</h2>
+
+    <div class="movies">
+
+        <div class="movie">
+            <img src="https://placehold.co/220x250?text=Avengers"
+                 alt="Avengers">
+            <h3>Avengers</h3>
+            <p>Action Movie</p>
+            <p>Price: ₹200</p>
+            <a href="#booking">
+                <button>Book Now</button>
+            </a>
+        </div>
+
+        <div class="movie">
+            <img src="https://placehold.co/220x250?text=Inception"
+                 alt="Inception">
+            <h3>Inception</h3>
+            <p>Sci-Fi Movie</p>
+            <p>Price: ₹180</p>
+            <a href="#booking">
+                <button>Book Now</button>
+            </a>
+        </div>
+
+        <div class="movie">
+            <img src="https://placehold.co/220x250?text=Joker"
+                 alt="Joker">
+            <h3>Joker</h3>
+            <p>Drama Movie</p>
+            <p>Price: ₹150</p>
+            <a href="#booking">
+                <button>Book Now</button>
+            </a>
+        </div>
+
+    </div>
+
+    <h2 id="booking">BOOK YOUR TICKETS</h2>
+
+    <div class="booking">
+
+        <form>
+
+            <label>Customer Name:</label>
+            <input type="text" placeholder="Enter your name" required>
+
+            <label>Email:</label>
+            <input type="email" placeholder="Enter email" required>
+
+            <label>Select Movie:</label>
+            <select required>
+                <option value="">Choose Movie</option>
+                <option>Avengers</option>
+                <option>Inception</option>
+                <option>Joker</option>
+            </select>
+
+            <label>Select Date:</label>
+            <input type="date" required>
+
+            <label>Select Show Time:</label>
+            <select>
+                <option>10:00 AM</option>
+                <option>2:00 PM</option>
+                <option>6:00 PM</option>
+                <option>9:00 PM</option>
+            </select>
+
+            <label>Number of Tickets:</label>
+            <input type="number" min="1" max="10" required>
+
+            <label>Select Seat:</label>
+            <select>
+                <option>Silver</option>
+                <option>Gold</option>
+                <option>Platinum</option>
+            </select>
+
+            <input type="submit" value="BOOK TICKET"
+                   class="submit">
+
+        </form>
+
+    </div>
+
+    <footer id="contact">
+        <h3>Movie Time</h3>
+        <p>Contact: movietime@example.com</p>
+        <p>© 2026 All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>
