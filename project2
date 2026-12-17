@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>movie ticket booking</title>
+    <style>
+        body {
+            background: #181818;
+            color: white;
+            font-family: Arial;
+            margin: 0;
+        }
+
+        header {
+            background: #e50914;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .booking {
+            background: #292929;
+            max-width: 400px;
+            margin: 40px auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #ff3838;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            box-sizing: border-box;
+        }
+
+        .total {
+            background: #444;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 22px;
+            color: #00ff88;
+        }
+
+        button {
+            width: 100%;
+            background: #16a34a;
+            color: white;
+            padding: 15px;
+            border: none;
+            margin-top: 20px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #12813b;
+        }
+    </style>
+</head>
+<body>
+    <header>
+    <h1>🎬 MOVIE TIME</h1>
+    <p>Online Movie Ticket Booking</p>
+</header>
+
+<div class="booking">
+
+    <h2>Book Your Tickets</h2>
+
+    <form id="bookingForm">
+
+        <label>Customer Name</label>
+        <input type="text" id="name" required>
+
+        <label>Email</label>
+        <input type="email" id="email" required>
+
+        <label>Phone Number</label>
+        <input type="tel" id="phone" required>
+
+        <label>Select Movie</label>
+        <select id="movie" onchange="calculatePrice()">
+            <option value="200">Avengers - ₹200</option>
+            <option value="180">Inception - ₹180</option>
+            <option value="150">Joker - ₹150</option>
+        </select>
+
+        <label>Select Show Time</label>
+        <select id="time">
+            <option>10:00 AM</option>
+            <option>2:00 PM</option>
+            <option>6:00 PM</option>
+            <option>9:00 PM</option>
+        </select>
+
+        <label>Select Date</label>
+        <input type="date" id="date" required>
+
+        <label>Number of Tickets</label>
+        <input type="number" id="tickets"
+               value="1" min="1" max="10"
+               oninput="calculatePrice()">
+
+        <div class="total">
+            Total Amount: ₹<span id="total">200</span>
+        </div>
+
+        <button type="submit">
+            Pay Now with Razorpay
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+
+    function calculatePrice() {
+
+        let price = Number(document.getElementById("movie").value);
+
+        let tickets = Number(document.getElementById("tickets").value);
+
+        if (tickets < 1 || tickets > 10 || !Number.isInteger(tickets)) {
+            document.getElementById("total").innerText = "0";
+            return;
+        }
+
+        let total = price * tickets;
+
+        document.getElementById("total").innerText = total;
+    }
+
+    document.getElementById("bookingForm").addEventListener("submit",
+        function(event) {
+
+            event.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let phone = document.getElementById("phone").value;
+            let movie = document.getElementById("movie");
+            let movieName = movie.options[movie.selectedIndex].text;
+            let tickets = Number(document.getElementById("tickets").value);
+            let total = Number(movie.value) * tickets;
+
+            if (!Number.isInteger(tickets) || tickets < 1 || tickets > 10) {
+                alert("Please select 1 to 10 tickets");
+                return;
+            }
+
+            let razorpayLink = "https://rzp.io/rzp/hStzH1W";
+
+            let paymentURL = razorpayLink
+                + "?amount=" + total
+                + "&name=" + encodeURIComponent(name)
+                + "&email=" + encodeURIComponent(email)
+                + "&phone=" + encodeURIComponent(phone)
+                + "&description=" + encodeURIComponent(movieName);
+
+            window.location.href = paymentURL;
+
+        });
+
+</script>
+
+    
+</body>
+</html>
