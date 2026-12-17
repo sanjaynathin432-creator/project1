@@ -161,7 +161,7 @@
                 return;
             }
 
-            let razorpayLink = "https://rzp.io/rzp/hStzH1W";
+            let razorpayLink = "https://rzp.io/rzp/MvqRkup";
 
             let paymentURL = razorpayLink
                 + "?amount=" + total
